@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+# Never commit signing keys. The real key lives only in the MODULE_REPOSITORY_SIGNING_JWK secret.
+*.jwk
+*.pem
+*.key
