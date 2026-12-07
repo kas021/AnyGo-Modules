@@ -1,0 +1,77 @@
+name: Validate and publish AniGo modules
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: anigo-module-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Packages are served straight from main, so a published file must never change.
+      # Removing a package that the catalogue no longer lists is allowed.
+      - name: Reject changed packages
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git cat-file -e "${BEFORE}^{commit}"
+          status=0
+          while IFS=$'\t' read -r change file; do
+            [[ -z "$file" ]] && continue
+            if [[ "$change" == D* ]]; then
+              if grep -qF "\"$file\"" catalogue.json; then echo "Listed package was removed: $file"; status=1; fi
+              continue
+            fi
+            if [[ "$change" != A* ]]; then echo "Published package was modified ($change): $file"; status=1; fi
+          done < <(git diff --no-renames --name-status "$BEFORE" "$GITHUB_SHA" -- modules)
+          exit $status
+
+      - name: Test repository index builder
+        run: node --test scripts/build_repository.test.mjs
+      - name: Test AniGo verification contract
+        run: node --test scripts/anigo_contract.test.mjs
+      - name: Test sources match packages
+        run: node --test scripts/sources.test.mjs
+      - name: Test Flux (offline mock)
+        run: node sources/flux/tests/mock-test-beta14.js
+
+      - name: Generate signed index
+        env:
+          MODULE_REPOSITORY_SIGNING_JWK: ${{ secrets.MODULE_REPOSITORY_SIGNING_JWK }}
+        run: node scripts/build_repository.mjs
+      - name: Verify signed index as AniGo does
+        run: node scripts/anigo_verifier.mjs repository.json
+      - name: Verify packages are publicly downloadable
+        run: node scripts/verify_public_packages.mjs
+
+      - name: Commit signed index
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git add repository.json SHA256SUMS
+          if git diff --cached --quiet; then echo "Signed index unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish signed AniGo module index [skip ci]"
+          git push origin HEAD:main
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-anigo-module-index
+          path: |
+            repository.json
+            SHA256SUMS
