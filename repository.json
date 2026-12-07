@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "repositoryId": "anigo-modules",
+  "name": "AniGo Modules",
+  "enabled": true,
+  "publishedAtMs": 1796615418830,
+  "publicKeyJwk": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "xTtdUeoF9zTFSbzHQSnlvAWu5_O67PIe0ayfhmgN7x8",
+    "y": "9HuqXKE-fz-TQY15aaQrX97UumfiukI-dgrVf_isDRM"
+  },
+  "modules": [
+    {
+      "moduleId": "synthetiq-anime-v1",
+      "name": "Synthetiq Anime",
+      "moduleFamilyId": "synthetiq_anime_v1",
+      "moduleIdentity": "SP-VID-074-SYNTHETIQ-ANIME",
+      "moduleIdentityNumber": 74,
+      "contentType": "video",
+      "version": "1.0.5-beta.10",
+      "packageUrl": "https://raw.githubusercontent.com/kas021/AnyGo-Modules/main/modules/Synthetiq-Anime-1.0.5-beta.10.zip",
+      "packagePath": "/kas021/AnyGo-Modules/main/modules/Synthetiq-Anime-1.0.5-beta.10.zip",
+      "sha256": "f8f5fd28ee5b03d287e88c9db0dd89c076d966a49442cd642a03fdec4dd2cd0d",
+      "signature": "wfUYh0DXjuAAnG0L3eGYmMmzB8G7qlgVp5xlPPiKnyGufNgcBynrWjNIFxGRzBRsZqJ/Fc7VhXl/76ydHodRhg==",
+      "publishedAtMs": 1796615418830,
+      "changelog": [
+        "1.0.5-beta.10: Fixes search ranking. AniList treats every alternative title as equal, so searching \"Demon Slayer\" put an unrelated title (Onigiri) first. Results are now re-ranked so main English/romaji titles beat alternative titles, with popularity as a tie-breaker. AniList answers are also remembered for 10 minutes so repeat views spend less of AniList's 30-per-minute allowance. Playback is unchanged.",
+        "1.0.5-beta.9: Adds AniGo import metadata (an anigo block in module.json). Playback now changes for Synthetiq Player too: a validated AniKage backup route is used as soon as it is ready instead of waiting out a stalled Vidhawk request (up to about 6 s), a Vidhawk route that answers first still wins, and an episode with no source fails fast instead of waiting out the fallback. Search, catalogue and subtitles are unchanged. Owner-requested live-test release with limited testing.",
+        "1.0.5-beta.8: Updates provider response and token handling, with exact-title, episode and advertised audio checks on rescue routes. Restores provider-supplied English subtitle tokens and excludes thumbnail/storyboard tracks. Owner-requested live phone test; not full public-app certification. Source availability varies and physical acceptance is pending.",
+        "1.0.5-beta.4: Quality labels now report the real verified resolution. A single-height stream shows its actual height (e.g. 720p) instead of a bare \"Auto\", and the duplicate quality rows are gone. Fixes the report that the quality menu had no real options. Streaming and subtitle handling unchanged; captions appear only when the source actually serves a subtitle track.\n",
+        "1.0.5-beta.3: Search now groups every season of a show together, in order - searching a show name returns Season 1, 2, 3... (then movies/OVAs/specials) instead of a shuffled list, and result cards now show release years. Fixes the report that users had to type the show name with its season to reach the other seasons.",
+        "1.0.5-beta.2: Restores stream resolution on the current rescue CDN routes. Fixes titles failing to load on the released app by raising the in-app probe budget (2MB to 4MB), accepting size-capped reachability, and preferring routes without player-broken segment names. Sub/Dub and subtitles unchanged; verified on the released app runtime and S2.",
+        "1.0.4: Vidhawk-independent AniKage rescue source (labelled; used only when the primary has no verified media), byte-first segment validation, probe byte-cap fix for in-app playback, fair provider sweep and stalled-request caps. Fixes the module being fully dark during the Vidhawk media-relay outage.",
+        "1.0.4: Rescue routes pass the same positive media validation as primary routes and are never substituted across languages; episodes the rescue sources do not carry remain unavailable with an honest message.",
+        "Fresh provider links, available server alternatives, and provider captions with language labels.",
+        "Short probes decoded 30/30 Sub and 29/30 Dub samples. These are not full-device playback or spoken-language certification.",
+        "Known issues remain: Spy x Family episode 1 Dub returned Japanese audio; Naruto episode 1 Dub failed one seeked media sample. See the release QA notes."
+      ],
+      "presentation": {
+        "category": "Anime",
+        "purpose": "English Anime",
+        "recommended": true,
+        "language": "English Sub/Dub",
+        "languages": [
+          "sub",
+          "dub"
+        ],
+        "iconUrl": "https://raw.githubusercontent.com/kas021/AnyGo-Modules/main/assets/module-icons/synthetiq-anime-1.0.2.png"
+      },
+      "compatibility": {
+        "anigo": 1
+      }
+    },
+    {
+      "moduleId": "synthetiq-anime-direct",
+      "name": "Synthetiq Flux",
+      "moduleFamilyId": "synthetiq_anime_direct_v1",
+      "moduleIdentity": "SP-VID-077-ANIME-DIRECT",
+      "moduleIdentityNumber": 77,
+      "contentType": "video",
+      "version": "1.0.3-beta.14",
+      "packageUrl": "https://raw.githubusercontent.com/kas021/AnyGo-Modules/main/modules/Synthetiq-Flux-1.0.3-beta.14.zip",
+      "packagePath": "/kas021/AnyGo-Modules/main/modules/Synthetiq-Flux-1.0.3-beta.14.zip",
+      "sha256": "619fe46e235fb413d357a6b443cd371df40196cfc9d76036aa683967efddc90a",
+      "signature": "kLAA9OTTci6lKkyuKsJ6PRN9LmjpFQS2ccTIVgO21L6gfOUurdQiNxZrMbDTJK/8XNBI2SAxlQdWN6/3UUhLUw==",
+      "publishedAtMs": 1796615418830,
+      "changelog": [
+        "1.0.3-beta.14: Fixes a Sub caption track going missing when a source lists a signs-only track before the full dialogue one. Flux treated \"English - Signs & Songs\" and \"English\" as the same track and kept only the first; each track is now kept under its own caption file with its full source label, so AniGo can choose between them. Nothing else changes: search ranking, playback, Dub and the catalogue behave exactly as in beta.13. Limited testing.",
+        "1.0.3-beta.13: Fixes search ranking. AniList treats every alternative title as equal, so searching \"Demon Slayer\" put an unrelated title (Onigiri, whose alternative title is \"Demon Slayer\") first. Results are now re-ranked so main English/romaji titles beat alternative titles, with popularity as a tie-breaker. AniList answers are also remembered for 10 minutes so repeat views spend less of AniList's 30-per-minute allowance. Playback is unchanged.",
+        "1.0.3-beta.12: Fixes missing English subtitles on Sub episodes served by the AniKage backup route. The backup names its caption files by a bare proxy token rather than a URL, and Flux dropped them, so AniGo refused those Sub clips; Flux now reads them as og.bakayaro.live caption URLs, the same rule Synthetiq Anime uses. Nothing else changes: Dub, the direct route, search and catalogue behave exactly as in beta.11. Owner-requested live-test release with limited testing.",
+        "1.0.3-beta.11: Adds AniGo import metadata (an anigo block in module.json). A validated AniKage backup route is now used as soon as it is ready instead of waiting 2.5 s behind a stalled direct route; a direct route that answers first still wins. A backup search that finds no title or slug now ends at once, so an episode with no source fails fast instead of waiting out the fallback. Search, catalogue, subtitles and language isolation are unchanged. Owner-requested live-test release with limited testing.",
+        "1.0.3-beta.10: Prefers a validated Koto route and improves video-variant selection while preserving external HLS renditions. Owner-requested live-test release with limited testing; Wave fallback, captions and device acceptance remain unverified.",
+        "1.0.3-beta.5: Fixes episodes that loaded slowly and then failed with \"no verified playable source\". The provider needs 17-45s to answer the FIRST (cold) call for an episode and sometimes never answers, while the next call for the same episode is instant - so the play path now asks twice (both servers in parallel, 9s cap per round, 19s budget) instead of giving up after one 10s round. Cold episodes now play via the labelled AniKage rescue; warm episodes are unchanged. Catalogue, subtitles, quality labels and language isolation untouched.",
+        "1.0.3-beta.5: Verified: gate ALL_PASSED (one piece 1180 episodes, attack on titan 25, streams 2/2 real TS media); house tester PASSED with 0 warnings; cold episode measured playable at 18.0s.",
+        "1.0.3-beta.4: Restores stream resolution on the current rescue CDN routes. Fixes titles failing to load on the released app by raising the in-app probe budget (2MB to 4MB), accepting size-capped reachability, and preferring routes without player-broken segment names. Sub/Dub and subtitles unchanged; verified on the released app runtime and S2.",
+        "1.0.2: Vidhawk-independent AniKage rescue source (labelled; used only when Vidhawk has no verified media), MegaPlay descriptor decrypt, byte-first validation with elevated probe caps, fair provider sweep and stalled-request caps. Fixes the module being fully dark during the Vidhawk media-relay outage.",
+        "1.0.2: Rescue routes pass the same positive media validation as primary routes and are never substituted across languages; episodes the rescue sources do not carry remain unavailable with an honest message."
+      ],
+      "presentation": {
+        "category": "Anime",
+        "purpose": "Synthetiq Flux Anime",
+        "recommended": true,
+        "language": "English Sub/Dub",
+        "languages": [
+          "sub",
+          "dub"
+        ],
+        "iconUrl": "https://raw.githubusercontent.com/kas021/AnyGo-Modules/main/assets/module-icons/synthetiq-flux-1.0.0.png"
+      },
+      "compatibility": {
+        "anigo": 1
+      }
+    }
+  ],
+  "signature": "4rMvIj995S3PZ6yb0HaECgKqKr621r+roQN7LFlo+7kEODmho+PVBQwqt3qqPds5Hpu0jCrdL+I+E7Qc+Gwhfw=="
+}
